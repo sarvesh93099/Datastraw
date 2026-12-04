@@ -13,11 +13,39 @@ I built DataStraw to help a team plan work schedules for the month. It prepares 
 
 The demo starts with fictional data: 30 employees, four teams, 25 clients, and four types of work.
 
-## How I approached it
+## Design questions
 
-I kept employee details, team membership, client work, time off, and daily schedules as separate records. That makes the rules easier to follow and update.
+### 1. How are employees, brands, processes, and pods connected?
 
-When a manager prepares a month, the app creates a first draft from the saved availability and leave. It then checks coverage. If too few assigned people are working on a required day, the app flags the gap so the manager can decide what to do. The schedule is a starting point for review, not an automatic final decision.
+Employees belong to pods, and each pod can have a lead. An assignment connects an employee to a brand and a process. Availability, leave, holidays, and coverage rules are kept as separate records so each can be changed without rewriting the others.
+
+### 2. How is a roster created and checked?
+
+The app makes one entry for each active employee on each day of the month. Approved leave, holidays, and weekly days off decide the person's status. It then checks whether enough assigned people are working for each client process and flags any shortfall.
+
+### 3. How are one-person and shared brands handled?
+
+They use the same assignment structure. For a one-person brand, one employee can be assigned to several processes; for a shared brand, multiple employees can cover the work together.
+
+### 4. What if the person responsible for a brand is unavailable?
+
+The person is marked on leave, off, or on holiday as appropriate. If that leaves a required process without enough people, the app reports a coverage gap for the manager to resolve.
+
+### 5. What if the rules cannot all be met?
+
+The app still prepares a roster and shows where staffing falls short. It does not hide the problem by changing the rules or assigning someone automatically.
+
+### 6. What is automatic, and what stays with the manager?
+
+The app prepares daily statuses and checks coverage. The manager decides how to handle gaps and can make schedule changes; those decisions need to reflect the team's real work.
+
+### 7. What would change if the team and client list doubled?
+
+I would move from SQLite to a managed database, add migrations and indexes, and make roster generation run as a background job. I would also add change history so managers can see what was edited and when.
+
+### 8. What would I improve with one more week?
+
+I would first add screens for editing availability and work rules, then add tests for leave, holidays, and low coverage. That would make the app easier to maintain and help catch scheduling problems earlier.
 
 ## Technology
 
@@ -47,9 +75,5 @@ npm run dev
 ```
 
 Open the local address shown by Vite. The development server sends API requests to the local FastAPI service.
-
-## What I would improve next
-
-Before using this with real employee data, I would connect a persistent database and add sign-in. I would also add easier screens for editing work rules and time off, plus tests for leave, holidays, and coverage edge cases.
 
 The live demo currently uses SQLite in Vercel's temporary storage. It is suitable for trying the demo, but saved changes are not guaranteed to remain there.
