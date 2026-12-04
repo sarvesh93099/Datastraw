@@ -2,11 +2,11 @@
 
 A small operations workspace for planning monthly employee schedules and checking client process coverage. The frontend is a React and Vite app; the API is FastAPI with SQLAlchemy and SQLite.
 
-## Run locally
+## For Running This Project Locally follow the below Steps
 
 ### API
 
-From the repository root, create and activate a virtual environment, then install the root requirements:
+Step 1-:From the repository root, create and activate a virtual environment, then install the root requirements:
 
 ```powershell
 python -m venv .venv
@@ -23,20 +23,12 @@ The API starts at `http://localhost:8000`; interactive API documentation is at `
 In a second terminal:
 
 ```powershell
-cd frontend
+cd C:\Users\taleg\OneDrive\Desktop\datastraw-roster-management\frontend
 npm install
 npm run dev
 ```
 
-Open the local Vite URL shown in the terminal. The Vite development server proxies `/api` requests to `http://localhost:8000`, so the frontend works locally without a separate API URL setting. Set `VITE_API_URL` only if the API is hosted at a different address.
-
-## Deploy to Vercel
-
-The repository includes Vercel Services configuration for the Vite frontend and FastAPI backend. Push the repository to GitHub, import it into Vercel, and keep the project root set to the repository root. Vercel builds the frontend from `frontend/`, the API from `backend/`, and routes `/api/*` requests to FastAPI.
-
-For a persistent live roster, add a managed PostgreSQL database and set the Vercel project environment variable `DATABASE_URL` to its connection URL for Production (and Preview if needed). The app uses SQLite locally; on Vercel without `DATABASE_URL` it falls back to temporary storage, which can be reset between function instances and is unsuitable for keeping roster edits. After setting the variable, redeploy so the function picks it up. The API seeds fictional demo records when the database is first initialized.
-
-The public demo has no authentication, so anyone who can reach the deployment can use its roster endpoints. Add authentication before using it with real employee data.
+Open the local Vite URL shown in the terminal. Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` there if the API uses a different address. The default is `http://localhost:8000`.
 
 ## Planning workflow
 
@@ -57,7 +49,7 @@ The demo dataset has 30 employees, four pods, 25 fictional brands and four proce
 - Generation is deterministic and prepares one schedule per person and date. Re-running it refreshes generated statuses after rule or leave changes while preserving statuses a manager manually changed. It does not optimize preferences or move people between teams. If the constraints cannot be satisfied, it lists the shortfall instead of hiding it.
 - Manual schedule changes are saved immediately. The manager remains responsible for resolving flagged conflicts and deciding when to publish.
 
-## Design notes
+## Answers of the questions asked on the assignment.
 
 ### 1. How are the core records and relationships modelled?
 
@@ -85,12 +77,13 @@ Daily statuses are prepared from the stored constraints and coverage is checked 
 
 ### 7. What would change if the company doubled in size?
 
-I would move from local SQLite to a managed relational database, add migrations and database-level indexes for monthly queries, and separate roster generation into a versioned planning job. I would also add explicit roster versions and approval history so multiple managers can review changes safely.
+I would move from local SQLite to a managed relational database(PostGreSql), add migrations and database-level indexes for monthly queries, and separate roster generation into a versioned planning job. I would also add explicit roster versions and approval history so multiple managers can review changes safely.
 
 ### 8. What would be improved with another week?
+As of now I have connected this to sqlite ,so if I get 1 more I would connect the database to PostgreSQL that can handle large number of queries than sqlite 
 
-I would add forms for editing individual operating rules, richer availability and holiday management, fairer weekly-off allocation, and a roster approval and publish flow. I would also add automated tests for holiday exceptions, overlapping assignments, leave changes, and coverage overrides.
+Secondly I would add forms for editing individual operating rules, richer availability and holiday management, fairer weekly-off allocation, and a roster approval and publish flow. I would also add automated tests for holiday exceptions, overlapping assignments, leave changes, and coverage overrides.
 
-## Submission checklist
+Also I would have worked on frontend making it more user friendly and more attractive as of now I have putted frontend which was designed by Codex in the VS code .
 
-The assessment also requests a publicly accessible deployment, repository URL, demo recording, approach note, and LinkedIn profile. These are release and submission steps that require the applicant's hosting account, personal links, and final review; they are not created by this local project setup.
+
