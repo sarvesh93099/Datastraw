@@ -70,7 +70,9 @@ def seed_demo_data(db):
                 if shared_process.id != process.id:
                     db.add(Assignment(employee_id=employee.id, brand_id=brand.id, process_id=shared_process.id))
         if index >= 20 and index in (22, 25, 28):
-            secondary_brand_index = 21 + (index - 22) % 4
+            # Pick the next shared-team brand, ensuring this assignment is
+            # distinct from the employee's primary shared-team brand.
+            secondary_brand_index = 21 + (brand_index - 20) % 4
             secondary_brand = brands[secondary_brand_index]
             db.add(Assignment(employee_id=employee.id, brand_id=secondary_brand.id, process_id=processes[0].id))
     # If the workspace already contains a client with a two-person coverage
