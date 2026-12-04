@@ -32,7 +32,7 @@ Open the local Vite URL shown in the terminal. The Vite development server proxi
 
 ## Deploy to Vercel
 
-The repository includes a Vercel configuration and a Python function entry point. Push the repository to GitHub, import it into Vercel, and keep the project root set to the repository root. Vercel will build the Vite app from `frontend/` and serve the FastAPI endpoints under `/api` from `api/index.py`.
+The repository includes Vercel Services configuration for the Vite frontend and FastAPI backend. Push the repository to GitHub, import it into Vercel, and keep the project root set to the repository root. Vercel builds the frontend from `frontend/`, the API from `backend/`, and routes `/api/*` requests to FastAPI.
 
 For a persistent live roster, add a managed PostgreSQL database and set the Vercel project environment variable `DATABASE_URL` to its connection URL for Production (and Preview if needed). The app uses SQLite locally; on Vercel without `DATABASE_URL` it falls back to temporary storage, which can be reset between function instances and is unsuitable for keeping roster edits. After setting the variable, redeploy so the function picks it up. The API seeds fictional demo records when the database is first initialized.
 
