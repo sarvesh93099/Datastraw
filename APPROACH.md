@@ -1,0 +1,11 @@
+# DataStraw Roster Management — Approach Note
+
+I built DataStraw to make monthly roster planning easier to review. The app brings employee availability, leave, client assignments, and coverage rules together so a manager can prepare a schedule and see where a client process may be short-staffed.
+
+The frontend is React with Vite. It calls a FastAPI backend through `/api`, so the browser and API share the same deployed domain. The backend uses SQLAlchemy models for employees, pods, brands, processes, assignments, availability, leave, holidays, operating rules, coverage requirements, and daily roster entries. I used SQLite for local development and kept the database URL configurable so the app can use a managed relational database when deployed for persistent use.
+
+Roster generation walks each date in the selected month and each active employee. Approved leave takes priority, followed by a holiday closure and the employee's recurring weekly day off; otherwise the person is marked as working. The generator creates one daily entry per employee and keeps a manager's manual status changes when a roster is regenerated. A separate coverage check compares working assigned staff with the relevant minimum for each brand and process. Weekday coverage requirements can override the default, and the API returns shortfalls for the manager to review rather than silently changing staffing rules.
+
+I verified the live Vercel deployment after fixing a duplicate assignment in the demo seed data that had been stopping API startup. The homepage, `/api/health`, and `/api/database-check` returned successfully. The directory returned 30 demo employees, and generating the December 2026 roster returned 930 daily entries with no coverage gaps. I also checked locally that roster generation, summary retrieval, and a manual status update work through the API.
+
+The current deployment is a working demo, not yet a production roster system. It uses SQLite in Vercel's temporary filesystem, so changes are not guaranteed to persist between function instances. Before using real team data, I would connect a managed PostgreSQL database through `DATABASE_URL`, add authentication and role-based access, and cover the scheduling rules with automated tests. I would also add roster approval and change history so managers can review and track published plans.
